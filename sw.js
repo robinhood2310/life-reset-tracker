@@ -1,11 +1,9 @@
 
-const CACHE = "life-reset-v2";
+const CACHE = "life-reset-v3";
 
 const FILES = [
   "./",
   "./index.html",
-  "./app.js",
-  "./style.css",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png"
@@ -37,7 +35,6 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
@@ -60,10 +57,7 @@ self.addEventListener("fetch", event => {
           return caches.match("./index.html");
         }
 
-        return new Response("Offline", {
-          status: 503,
-          statusText: "Offline"
-        });
+        return new Response("Offline", { status: 503 });
       })
   );
 });
