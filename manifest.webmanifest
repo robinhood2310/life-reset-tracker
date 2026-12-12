@@ -1,0 +1,10 @@
+{
+  "name": "Life Reset Personal Tracker",
+  "short_name": "Life Reset",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1511",
+  "theme_color": "#10251d",
+  "description": "Personal daily habit, study and cybersecurity learning tracker",
+  "icons": []
+}

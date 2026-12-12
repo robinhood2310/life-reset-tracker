@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10251d">
+<title>Life Reset</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#0b1511;--panel:#14251d;--panel2:#1b3026;--line:#294437;--text:#eef7f0;--muted:#a5b9aa;--green:#48c982;--gold:#e6c77a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#10251d,#09110e 55%);color:var(--text);font-family:system-ui,"Noto Sans Bengali",sans-serif;padding:env(safe-area-inset-top) 14px calc(24px + env(safe-area-inset-bottom));}
+main{max-width:720px;margin:auto}.top{padding:24px 4px 14px}.eyebrow{color:var(--green);font-size:12px;letter-spacing:2px;font-weight:700}.title{font-size:30px;font-weight:850;margin:5px 0}.sub{color:var(--muted);font-size:13px}
+.card{background:rgba(20,37,29,.96);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 24px #0002}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.metric{font-size:30px;font-weight:800;color:var(--green)}.muted{color:var(--muted);font-size:12px}
+.progress{height:9px;background:#263b30;border-radius:99px;overflow:hidden;margin:10px 0}.bar{height:100%;background:linear-gradient(90deg,#2eaa68,#72e0a1);width:0%;transition:.2s}
+h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:0 0 8px;color:#d7e9dc}
+input,textarea,select,button{font:inherit}input,textarea,select{background:#0d1a13;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px;width:100%;outline:none}textarea{min-height:76px;resize:vertical}
+button{border:0;border-radius:11px;padding:11px 14px;background:var(--green);color:#082014;font-weight:750;cursor:pointer}
+button.secondary{background:#263d31;color:var(--text);border:1px solid var(--line)}button.danger{background:#492c2c;color:#ffdede}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}.task{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #294437}.task:last-child{border:0}.task input{width:20px;height:20px;accent-color:var(--green);margin:2px 0 0}.task label{flex:1;line-height:1.5}.tag{color:var(--muted);font-size:11px;display:block}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#0e1c14;border:1px solid var(--line);border-radius:13px;padding:12px}.stat b{font-size:23px;color:var(--green);display:block}
+nav{position:sticky;bottom:8px;background:#10231bdc;backdrop-filter:blur(12px);border:1px solid var(--line);padding:7px;border-radius:15px;display:flex;justify-content:space-around;gap:4px;margin-top:16px}nav button{background:transparent;color:var(--muted);padding:9px 8px;font-size:12px}nav button.active{background:#244633;color:#fff}
+section.page{display:none}section.page.active{display:block}.small{font-size:12px;color:var(--muted);line-height:1.6}.notice{border-left:3px solid var(--gold);padding:9px 12px;background:#302a1b;border-radius:8px;color:#f2e3bb;font-size:12px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="eyebrow">YOUR PERSONAL GROWTH SYSTEM</div><div class="title">LIFE RESET <span style="color:var(--green)">.</span></div><div class="sub">ছোট অভ্যাস, প্রতিদিনের উন্নতি।</div></header>
+
+<section id="home" class="page active">
+<div class="card">
+ <div class="row"><div><div class="muted">আজকের অগ্রগতি</div><div class="metric" id="percent">0%</div></div><div style="text-align:right"><div class="muted">দিন নির্বাচন</div><input id="dayPick" type="date" style="width:auto"></div></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="muted" id="doneText">০ / ১০ কাজ সম্পন্ন</div>
+</div>
+<div class="card"><h2>আজকের চেকলিস্ট</h2><div id="tasks"></div></div>
+<div class="card"><h2>আজকের হিসাব</h2>
+ <div class="controls">
+  <div><label class="muted">ঘুম (ঘণ্টা)</label><input id="sleep" type="number" min="0" max="24" step=".5" placeholder="যেমন ৮"></div>
+  <div><label class="muted">ফোন (ঘণ্টা)</label><input id="screen" type="number" min="0" max="24" step=".5" placeholder="যেমন ৫"></div>
+  <div><label class="muted">পড়াশোনা (ঘণ্টা)</label><input id="study" type="number" min="0" max="24" step=".5" placeholder="যেমন ২"></div>
+  <div><label class="muted">ক্যারিয়ার শেখা (মিনিট)</label><input id="career" type="number" min="0" max="1440" placeholder="যেমন ৩০"></div>
+ </div>
+ <p class="muted">আজকের নোট</p><textarea id="notes" placeholder="আজ কী ভালো হলো? কী উন্নতি করতে চাও?"></textarea>
+ <button id="saveDay" style="width:100%;margin-top:10px">আজকের তথ্য সংরক্ষণ</button>
+</div>
+</section>
+
+<section id="weekly" class="page">
+<div class="card"><h2>সাপ্তাহিক রিপোর্ট</h2><label class="muted">সপ্তাহ নির্বাচন</label><select id="weekPick">
+<option value="0">সপ্তাহ ১ · দিন ১–৭</option><option value="1">সপ্তাহ ২ · দিন ৮–১৪</option><option value="2">সপ্তাহ ৩ · দিন ১৫–২১</option><option value="3">সপ্তাহ ৪ · দিন ২২–২৮</option><option value="4">সপ্তাহ ৫ · দিন ২৯–৩০</option></select>
+<div class="stats" style="margin-top:14px"><div class="stat"><b id="wDone">0</b><span class="muted">সম্পন্ন কাজ</span></div><div class="stat"><b id="wRate">0%</b><span class="muted">অগ্রগতি</span></div><div class="stat"><b id="wStudy">0</b><span class="muted">পড়ার ঘণ্টা</span></div><div class="stat"><b id="wSleep">0</b><span class="muted">গড় ঘুম (ঘণ্টা)</span></div></div>
+</div>
+<div class="card"><h2>সপ্তাহের পর্যালোচনা</h2>
+<label class="muted">এই সপ্তাহের সবচেয়ে ভালো অর্জন</label><textarea id="win"></textarea>
+<label class="muted">কী উন্নতি করতে হবে</label><textarea id="improve"></textarea>
+<label class="muted">আগামী সপ্তাহের লক্ষ্য</label><textarea id="goal"></textarea>
+<button id="saveReport" style="width:100%;margin-top:10px">রিপোর্ট সংরক্ষণ</button>
+</div>
+</section>
+
+<section id="career" class="page">
+<div class="card"><h2>Cybersecurity Learning Path</h2><p class="small">প্রথমে ভিত্তি মজবুত করো। শুধু নিজের ডিভাইস বা অনুমোদিত ল্যাবেই হাতে-কলমে অনুশীলন করবে।</p><div id="roadmap"></div></div>
+<div class="card"><h2>এই সপ্তাহের শেখার নোট</h2><textarea id="careerNotes" placeholder="আজ কী শিখলে? কোন বিষয় বুঝতে হবে?"></textarea><button id="saveCareer" style="width:100%;margin-top:10px">নোট সংরক্ষণ</button></div>
+</section>
+
+<section id="settings" class="page">
+<div class="card"><h2>ডেটা ব্যাকআপ</h2><p class="small">তোমার তথ্য এই ফোনের ব্রাউজারে সংরক্ষিত থাকে। অ্যাপের ডেটা মুছে গেলে বা ফোন বদলালে ব্যাকআপ ফাইল থেকে ফিরিয়ে আনবে।</p>
+<button id="export" style="width:100%">Backup ডাউনলোড (JSON)</button><p style="height:8px"></p>
+<label class="muted">Backup ফাইল Restore</label><input id="importFile" type="file" accept=".json,application/json">
+</div>
+<div class="card"><h2>অ্যাপ সম্পর্কে</h2><p class="small">Life Reset · Offline-first personal tracker<br>ডেটা বাইরে পাঠানো হয় না।</p><div class="notice">গুরুত্বপূর্ণ: ব্রাউজারের সাইট ডেটা ক্লিয়ার করলে স্থানীয় তথ্য মুছে যেতে পারে। নিয়মিত Backup রাখবে।</div></div>
+<div class="card"><button class="danger" id="clear" style="width:100%">সব ডেটা মুছে ফেলো</button></div>
+</section>
+
+<nav>
+<button class="active" data-tab="home">আজ</button><button data-tab="weekly">রিপোর্ট</button><button data-tab="career">ক্যারিয়ার</button><button data-tab="settings">সেটিংস</button>
+</nav>
+<p class="small" style="text-align:center">BETTER THAN YESTERDAY · LIFE RESET</p>
+</main>
+<script>
+const tasks=[
+["সময়মতো ঘুম থেকে ওঠা","স্বাস্থ্য"],["বিছানা ও ঘর গুছানো","ব্যক্তিগত"],["আজকের পড়াশোনা সম্পন্ন","পড়াশোনা"],["গণিত বা কঠিন বিষয় অনুশীলন","পড়াশোনা"],["Python / Programming শেখা","ক্যারিয়ার"],["Cybersecurity শেখা","ক্যারিয়ার"],["২০ মিনিট হাঁটা বা ব্যায়াম","স্বাস্থ্য"],["ফোনের ব্যবহার নিয়ন্ত্রণ","শৃঙ্খলা"],["পরিবারকে সময় দেওয়া","ব্যক্তিগত"],["আগামীকালের পরিকল্পনা","শৃঙ্খলা"]];
+const roadmap=["কম্পিউটার ও Operating System Fundamentals","Networking: IP, DNS, TCP/UDP, HTTP/HTTPS","Linux Terminal ও Python Basics","Cybersecurity Fundamentals ও নিরাপত্তার নীতি","Web Security ও OWASP Top 10","অনুমোদিত Training Lab-এ Defensive Practice"];
+const KEY="lifeResetDataV1";let data=JSON.parse(localStorage.getItem(KEY)||'{"days":{},"reports":{},"careerNotes":""}');
+const today=()=>new Date().toLocaleDateString('en-CA');
+let selected=today();
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function dayData(){if(!data.startDate)data.startDate=selected;return data.days[selected]||(data.days[selected]={checks:[],sleep:"",screen:"",study:"",career:"",notes:""})}
+function renderDay(){let d=dayData();$("dayPick").value=selected;$("tasks").innerHTML="";
+tasks.forEach((t,i)=>{let div=document.createElement("div");div.className="task";let cb=document.createElement("input");cb.type="checkbox";cb.checked=d.checks.includes(i);cb.onchange=()=>{let x=dayData();x.checks=cb.checked?[...new Set([...x.checks,i])]:x.checks.filter(n=>n!==i);save();renderDay()};let lab=document.createElement("label");lab.textContent=t[0];let tag=document.createElement("span");tag.className="tag";tag.textContent=t[1];lab.appendChild(tag);div.append(cb,lab);$("tasks").appendChild(div)});
+let p=Math.round(d.checks.length/10*100);$("percent").textContent=p+"%";$("bar").style.width=p+"%";$("doneText").textContent=d.checks.length+" / ১০ কাজ সম্পন্ন";
+["sleep","screen","study","career","notes"].forEach(k=>$(k).value=d[k]||"");
+}
+function saveDay(){let d=dayData();["sleep","screen","study","career","notes"].forEach(k=>d[k]=$(k).value);save();alert("আজকের তথ্য সংরক্ষণ হয়েছে।")}
+$("dayPick").value=selected;$("dayPick").onchange=e=>{selected=e.target.value||today();renderDay()};
+$("saveDay").onclick=saveDay;
+function renderWeekly(){let w=+$("weekPick").value,base=data.startDate||today(),startDate=new Date(base+"T12:00:00");startDate.setDate(startDate.getDate()+w*7);let count=0,study=0,sleep=0,ns=0,days=0;
+for(let i=0;i<7;i++){let dt=new Date(startDate);dt.setDate(dt.getDate()+i);let key=dt.toLocaleDateString('en-CA'),d=data.days[key];if(d){days++;count+=(d.checks||[]).length;study+=Number(d.study)||0;if(d.sleep!==""){sleep+=Number(d.sleep);ns++}}}
+let possible=days*10;$("wDone").textContent=count+"/"+possible;$("wRate").textContent=possible?Math.round(count/possible*100)+"%":"0%";$("wStudy").textContent=study.toFixed(1);$("wSleep").textContent=ns?(sleep/ns).toFixed(1):"0";
+let r=data.reports[w]||{};["win","improve","goal"].forEach(k=>$(k).value=r[k]||"")}
+$("weekPick").onchange=renderWeekly;
+$("saveReport").onclick=()=>{let w=$("weekPick").value;data.reports[w]={win:$("win").value,improve:$("improve").value,goal:$("goal").value};save();alert("সাপ্তাহিক রিপোর্ট সংরক্ষণ হয়েছে।")};
+$("roadmap").innerHTML=roadmap.map((x,i)=>`<div class="task"><span style="color:var(--green);font-weight:800">${i+1}.</span><label>${x}</label></div>`).join("");
+$("saveCareer").onclick=()=>{data.careerNotes=$("careerNotes").value;save();alert("ক্যারিয়ার নোট সংরক্ষণ হয়েছে।")};$("careerNotes").value=data.careerNotes||"";
+$("export").onclick=()=>{saveDay();let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="life-reset-backup-"+today()+".json";a.click();URL.revokeObjectURL(a.href)};
+$("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.days||!x.reports)throw Error();data=x;save();renderDay();renderWeekly();alert("Backup Restore হয়েছে।")}catch{alert("সঠিক Life Reset backup ফাইল নির্বাচন করো।")}};
+$("clear").onclick=()=>{if(confirm("সব তথ্য স্থায়ীভাবে মুছে ফেলবে? আগে Backup নিয়েছ তো?")){data={days:{},reports:{},careerNotes:""};save();renderDay();renderWeekly();alert("ডেটা মুছে ফেলা হয়েছে।")}};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("active",s.id===b.dataset.tab));if(b.dataset.tab==="weekly")renderWeekly()});
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+renderDay();renderWeekly();
+</script></body></html>
